@@ -24,7 +24,7 @@ import { CONTACT_INFO } from "@/lib/contact-info";
 
 import logoPath from "@assets/logo_top_1750876993008.png";
 import kruminsLogoPath from "@assets/krumins_horizontal_1751898609665.png";
-import teamImagePath from "@assets/zab_krumins_team_2.jpg";
+import teamImagePath from "@assets/krumins_team_bw.jpg";
 
 /*
  * Parāda piedziņa brīdinājuma kārtībā (saistību piespiedu izpilde brīdinājuma kārtībā).
@@ -36,9 +36,9 @@ import teamImagePath from "@assets/zab_krumins_team_2.jpg";
  */
 
 const PAGE_PATH = "/parada-piedzina";
-const PAGE_TITLE = "Parāda piedziņa brīdinājuma kārtībā — 150 € + PVN | Bez Parāda.lv";
+const PAGE_TITLE = "Parāda piedziņa brīdinājuma kārtībā | Bez Parāda.lv";
 const PAGE_DESCRIPTION =
-  "Atgūstiet parādu līdz 15 000 EUR vienkāršotā tiesas procedūrā — bez tiesas sēdēm un pierādījumu vērtēšanas. Fiksēta advokāta atlīdzība 150 EUR + PVN.";
+  "Atgūstiet parādu līdz 15 000 EUR vienkāršotā tiesas procedūrā — bez tiesas sēdēm un pierādījumu vērtēšanas. Valsts nodeva no 5 EUR.";
 
 const PHONE_HREF = `tel:${CONTACT_INFO.phone.replace(/\s/g, "")}`;
 const WHATSAPP_HREF = `https://wa.me/37129025555?text=${encodeURIComponent(
@@ -111,11 +111,6 @@ const STEPS = [
 
 const COMPARISON = [
   {
-    label: "Advokāta atlīdzība",
-    ours: "150 € + PVN, fiksēta",
-    theirs: "~1 000–2 500 € + PVN vienkāršā lietā",
-  },
-  {
     label: "Valsts nodeva",
     ours: "5–300 €",
     theirs: "80–550 €",
@@ -135,12 +130,6 @@ const COMPARISON = [
     ours: "30 dienas parādniekam, tad tiesas lēmums",
     theirs: "Mēneši, dažkārt pat gadi",
   },
-];
-
-const FEE_INCLUDES = [
-  "Parāda piedziņas iespēju un dokumentu izvērtēšana",
-  "Pieteikuma sagatavošana un iesniegšana tiesā",
-  "Pēc tiesas lēmuma — dokumenti un izpildu dokumenta iesniegšana zvērinātam tiesu izpildītājam",
 ];
 
 const EXCLUSIONS = [
@@ -164,7 +153,7 @@ const SERVICE_INCLUDES = [
 const FAQ = [
   {
     q: "Kas notiek, ja parādnieks iebilst?",
-    a: "Ja parādnieks 30 dienu laikā iesniedz iebildumus, tiesa izbeidz brīdinājuma kārtības procesu. Tiesības uz parādu Jūs nezaudējat — piedziņu var turpināt prasības tiesvedībā. Izvērtēsim nākamos soļus un, ja vēlaties, pārstāvēsim Jūs tiesā. Šī darba izmaksas nosakām atsevišķi, atkarībā no lietas sarežģītības.",
+    a: "Ja parādnieks 30 dienu laikā iesniedz iebildumus, tiesa izbeidz brīdinājuma kārtības procesu. Tiesības uz parādu Jūs nezaudējat — piedziņu var turpināt prasības tiesvedībā. Izvērtēsim nākamos soļus un, ja vēlaties, pārstāvēsim Jūs tiesā.",
   },
   {
     q: "Vai var atgūt arī senāk radušos parādu?",
@@ -362,7 +351,7 @@ function Hero() {
           </div>
 
           <ul className="mt-8 flex flex-col gap-2.5 text-[15px] text-[#4a5a50] sm:flex-row sm:flex-wrap sm:gap-x-6">
-            {["Fiksēta cena — 150 € + PVN", "Zvērinātu advokātu birojs", "Atbildam vienas dienas laikā"].map((t) => (
+            {["Advokātu birojs KRŪMIŅŠ", "Dokumentus sagatavojam mēs", "Atbildam vienas dienas laikā"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Check className="h-4 w-4 text-[#2f8a3e]" strokeWidth={2.5} />
                 {t}
@@ -393,10 +382,6 @@ function Hero() {
                 </div>
               ))}
             </dl>
-            <div className="flex items-center justify-between gap-4 bg-[#013720] px-5 py-4 sm:px-7">
-              <span className="text-[14px] text-white/75">Advokāta atlīdzība</span>
-              <span className="text-[17px] font-semibold text-white">150 € + PVN</span>
-            </div>
           </div>
         </div>
       </div>
@@ -512,17 +497,26 @@ function Costs() {
   const overLimit = amount !== null && amount > MAX_DEBT;
 
   return (
-    <section id="izmaksas" className="scroll-mt-20 bg-[#f6f8f5] py-16 lg:py-24">
-      <div className={container}>
-        <div className="max-w-2xl">
-          <p className={eyebrow}>Izmaksas</p>
-          <h2 className={`${h2} mt-3`}>Skaidra cena jau pašā sākumā</h2>
+    <section id="valsts-nodeva" className="scroll-mt-20 bg-[#f6f8f5] py-16 lg:py-24">
+      <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
+        <div className="lg:col-span-5">
+          <p className={eyebrow}>Valsts nodeva</p>
+          <h2 className={`${h2} mt-3`}>Cik maksā valsts nodeva?</h2>
           <p className={`${lead} mt-5`}>
-            Jūs maksājat valsts nodevu, kas atkarīga no parāda summas, un fiksētu advokāta atlīdzību.
+            Tā ir atkarīga no parāda summas — un brīdinājuma kārtībā ir vairākas reizes zemāka nekā parastā
+            tiesvedībā.
           </p>
+
+          <div className="mt-8 rounded-2xl border border-dashed border-[#cfd7cc] p-6">
+            <h3 className="text-[16px] font-semibold text-[#0d1f16]">Ja parādnieks iebilst</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-[#5d6b62]">
+              Process tiek izbeigts, bet tiesības uz parādu saglabājas — piedziņu var turpināt prasības tiesvedībā.
+              Arī tajā varam Jūs pārstāvēt.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="lg:col-span-7">
           {/* Calculator */}
           <div className="rounded-2xl bg-white p-6 ring-1 ring-[#e4e8e2] sm:p-8">
             <label htmlFor="debt-amount" className="text-[15px] font-semibold text-[#0d1f16]">
@@ -552,15 +546,11 @@ function Costs() {
             ) : (
               <dl className="mt-6 divide-y divide-[#eef1ec]">
                 <div className="flex items-baseline justify-between gap-4 py-3.5">
-                  <dt className="text-[15px] text-[#4a5a50]">Valsts nodeva</dt>
-                  <dd className="text-[17px] font-semibold tabular-nums text-[#0d1f16]">{bracket ? eur(bracket.fee) : "—"}</dd>
+                  <dt className="text-[15px] text-[#4a5a50]">Valsts nodeva brīdinājuma kārtībā</dt>
+                  <dd className="text-[20px] font-semibold tabular-nums text-[#0d1f16]">{bracket ? eur(bracket.fee) : "—"}</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 py-3.5">
-                  <dt className="text-[15px] text-[#4a5a50]">Advokāta atlīdzība</dt>
-                  <dd className="text-[17px] font-semibold tabular-nums text-[#0d1f16]">150 € + PVN</dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 py-3.5">
-                  <dt className="text-[14px] text-[#7a867e]">Salīdzinājumam: valsts nodeva prasības tiesvedībā</dt>
+                  <dt className="text-[14px] text-[#7a867e]">Salīdzinājumam — prasības tiesvedībā</dt>
                   <dd className="whitespace-nowrap text-[15px] tabular-nums text-[#7a867e]">
                     {bracket ? `${bracket.claim} €` : "—"}
                   </dd>
@@ -602,31 +592,6 @@ function Costs() {
             </details>
           </div>
 
-          {/* What the fee covers */}
-          <div className="flex flex-col gap-6">
-            <div className="rounded-2xl bg-white p-6 ring-1 ring-[#e4e8e2] sm:p-8">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-[18px] font-semibold tracking-[-0.02em] text-[#0d1f16]">Fiksētā atlīdzība ietver</h3>
-                <span className="whitespace-nowrap text-[15px] font-semibold text-[#2f6b45]">150 € + PVN</span>
-              </div>
-              <ul className="mt-5 space-y-3.5">
-                {FEE_INCLUDES.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-[#4a5a50]">
-                    <Check className="mt-1 h-4 w-4 flex-shrink-0 text-[#2f8a3e]" strokeWidth={2.5} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-2xl border border-dashed border-[#cfd7cc] p-6 sm:p-8">
-              <h3 className="text-[16px] font-semibold text-[#0d1f16]">Ja parādnieks iebilst</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#5d6b62]">
-                Process tiek izbeigts, bet tiesības uz parādu saglabājas — piedziņu var turpināt prasības tiesvedībā.
-                Arī tajā varam Jūs pārstāvēt; izmaksas nosakām atsevišķi pēc lietas sarežģītības.
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -671,18 +636,18 @@ function About() {
         <div className="overflow-hidden rounded-2xl">
           <img
             src={teamImagePath}
-            alt="Zvērinātu advokātu biroja KRŪMIŅŠ komanda"
-            className="aspect-[4/3] w-full object-cover"
+            alt="Advokātu biroja KRŪMIŅŠ komanda"
+            className="aspect-[3/2] w-full object-cover"
             loading="lazy"
           />
         </div>
 
         <div>
           <img src={kruminsLogoPath} alt="KRŪMIŅŠ" className="h-6 w-auto opacity-80" />
-          <h2 className={`${h2} mt-6`}>Jūsu lietu ved zvērināti advokāti</h2>
+          <h2 className={`${h2} mt-6`}>Jūsu lietu ved advokātu birojs</h2>
           <p className={`${lead} mt-5`}>
-            Pakalpojumu nodrošina Zvērinātu advokātu birojs KRŪMIŅŠ SIA. Jūs saņemat atbalstu visā procesā — no
-            pirmā dokumentu izvērtējuma līdz lietas nodošanai tiesu izpildītājam.
+            Jūs saņemat atbalstu visā procesā — no pirmā dokumentu izvērtējuma līdz lietas nodošanai tiesu
+            izpildītājam.
           </p>
           <ul className="mt-7 space-y-3">
             {SERVICE_INCLUDES.map((item) => (
